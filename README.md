@@ -1,6 +1,6 @@
 # k-inference-trt
 
-K1731 · 加速推理适配 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1731 · 加速推理适配 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 加速推理图算子融合优化器，自动融合相邻 MATMUL+BIAS 与 BIAS+RELU 链，遇未知算子报告失败节点号。
 
@@ -11,7 +11,7 @@ K1731 · 加速推理适配 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import inference_trt;`：
 
 ```sh
-k add kense-labs/k-inference-trt --version "^0.1.0"
+k add kense-labs/k-inference-trt --version "^0.1.1"
 k lock
 k audit
 ```
