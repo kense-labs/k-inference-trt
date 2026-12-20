@@ -1,4 +1,4 @@
-namespace core;
+namespace inference_trt_core;
 
 import std;
 

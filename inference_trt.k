@@ -1,7 +1,7 @@
 namespace inference_trt;
 
 import std;
-import .internal.core;
+import .internal.inference_trt_core;
 
 struct TrtPlan {
     ok:          bool = false,
@@ -35,7 +35,7 @@ fn optimize_graph(ops: const i64[:]) -> TrtPlan {
         if i + 2 < n && ops[i] == 1 && ops[i + 1] == 2 && ops[i + 2] == 3 {
             fused += 2;
             i += 3;
-        } else if i + 1 < n && core::can_fuse_pair(ops[i], ops[i + 1]) {
+        } else if i + 1 < n && inference_trt_core::can_fuse_pair(ops[i], ops[i + 1]) {
             fused += 1;
             i += 2;
         } else {
