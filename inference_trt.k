@@ -12,14 +12,14 @@ struct TrtPlan {
     failed_node: i64  = -1,
 }
 
-fn trt_diagnostic(rc: i64) -> const u8[:] {
+inline fn trt_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty computation graph"; }
     return "unsupported operator node cannot be optimized";
 }
 
 // ops: 1=MATMUL, 2=BIAS, 3=RELU
-fn optimize_graph(ops: const i64[:]) -> TrtPlan {
+inline fn optimize_graph(ops: const i64[:]) -> TrtPlan {
     let n = ops.len;
     if n < 1 {
         return TrtPlan { ok: false, rc: 1, .. };
